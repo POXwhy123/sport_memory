@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人健身打卡</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>健身打卡</h1>
+            <div class="month-nav">
+                <button id="prevMonth">←</button>
+                <h2 id="currentMonth"></h2>
+                <button id="nextMonth">→</button>
+            </div>
+        </header>
+        
+        <main class="main">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalDays">0</span>
+                    <span class="stat-label">累计打卡</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="consecutiveDays">0</span>
+                    <span class="stat-label">连续打卡</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="monthlyRate">0%</span>
+                    <span class="stat-label">月度打卡率</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="totalTime">0h</span>
+                    <span class="stat-label">累计时长</span>
+                </div>
+            </div>
+            
+            <div class="calendar-container">
+                <div class="weekdays">
+                    <div>日</div>
+                    <div>一</div>
+                    <div>二</div>
+                    <div>三</div>
+                    <div>四</div>
+                    <div>五</div>
+                    <div>六</div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+        </main>
+        
+        <div class="modal" id="checkinModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>打卡记录</h3>
+                    <button id="closeModal">×</button>
+                </div>
+                <div class="modal-body">
+                    <form id="checkinForm">
+                        <input type="hidden" id="checkinDate">
+                        <div class="form-group">
+                            <label for="exerciseType">运动项目</label>
+                            <select id="exerciseType">
+                                <option value="">请选择运动项目</option>
+                                <option value="running">跑步</option>
+                                <option value="walking">散步</option>
+                                <option value="swimming">游泳</option>
+                                <option value="cycling">骑行</option>
+                                <option value="yoga">瑜伽</option>
+                                <option value="strength">力量训练</option>
+                                <option value="cardio">有氧运动</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="duration">运动时长（分钟）</label>
+                            <input type="number" id="duration" min="1" placeholder="请输入时长">
+                        </div>
+                        <div class="form-group">
+                            <label for="calories">消耗卡路里</label>
+                            <input type="number" id="calories" min="0" placeholder="请输入卡路里">
+                        </div>
+                        <div class="form-group">
+                            <label for="sets">完成组数/次数</label>
+                            <input type="text" id="sets" placeholder="例如：3组×15次">
+                        </div>
+                        <div class="form-group">
+                            <label for="feeling">训练感受</label>
+                            <textarea id="feeling" placeholder="请描述你的训练感受"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>食物热量分析</label>
+                            <div class="food-analysis">
+                                <button type="button" id="takePhoto" class="photo-btn">
+                                    📷 拍照识别
+                                </button>
+                                <div id="foodResult" class="food-result"></div>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">完成打卡</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
